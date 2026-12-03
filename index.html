@@ -57,26 +57,7 @@
   #debugPanel input{ width:56px; }
   #debugClock{ color:#fff; font-family:monospace,monospace; font-size:.8rem; margin-right:2px; }
 
-  #overlay{ position:relative; z-index:1; max-width:700px; margin:0 auto; padding:8px 16px 10px; text-align:center; }
-  #holidayBanner{ position:relative; overflow:hidden; margin:0 auto 12px; padding:14px 18px 13px;
-                  border:1px solid rgba(222,244,255,.52); border-radius:24px;
-                  background:linear-gradient(135deg,rgba(8,34,67,.87),rgba(15,78,88,.76));
-                  box-shadow:0 18px 50px rgba(2,15,36,.28),inset 0 1px rgba(255,255,255,.22);
-                  color:#f8fdff; backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); }
-  #holidayBanner::before,#holidayBanner::after{ position:absolute; top:7px; color:#fff7c6; opacity:.9; font-size:1rem; }
-  #holidayBanner::before{ content:'✦'; left:14px; transform:rotate(-12deg); }
-  #holidayBanner::after{ content:'✦'; right:14px; transform:rotate(12deg); }
-  #holidayBanner .eyebrow{ margin:0 0 2px; color:#aeefff; font:800 .66rem/1.2 Arial,sans-serif;
-                           letter-spacing:.16em; text-transform:uppercase; }
-  #holidayBanner h1{ margin:0; color:#fff; font:900 clamp(1.45rem,5vw,2.15rem)/1.05 Arial,sans-serif;
-                     letter-spacing:-.035em; text-shadow:0 2px 14px rgba(0,0,0,.35); }
-  #holidayBanner p{ margin:5px auto 9px; max-width:520px; color:#e8f8ff; font-size:.83rem; line-height:1.35; }
-  #holidayBanner a{ min-height:38px; padding:8px 15px; display:inline-flex; align-items:center; justify-content:center;
-                    border:1px solid rgba(255,255,255,.46); border-radius:999px; color:#103650;
-                    background:linear-gradient(#fffdf7,#e9fbff); box-shadow:0 6px 20px rgba(0,0,0,.2);
-                    font-size:.78rem; font-weight:900; text-decoration:none; transition:transform .18s,box-shadow .18s; }
-  #holidayBanner a:hover{ transform:translateY(-2px) rotate(-1deg); box-shadow:0 9px 24px rgba(0,0,0,.25); }
-  #holidayBanner a:focus-visible{ outline:3px solid #fff0a8; outline-offset:3px; }
+  #overlay{ position:relative; z-index:1; max-width:700px; margin:0 auto; padding:26px 16px 10px; text-align:center; }
   #topCard{ padding:10px 20px; }
   #dayLabel{ font-size:.7rem; letter-spacing:.12em; text-transform:uppercase;
              margin:8px 0 2px; opacity:.9; text-shadow:0 1px 8px rgba(0,0,0,.7); }
@@ -114,12 +95,7 @@
     #magicCloud{ transition:none; }
     #magicCloud.travelling{ animation:none; }
   }
-  @media (max-height:760px){
-    #holidayBanner{ padding:10px 16px; }
-    #holidayBanner p{ display:none; }
-    #holidayBanner a{ margin-top:7px; }
-    #topCard{ padding:4px 16px; }
-  }
+  @media (max-height:760px){ #topCard{ padding:4px 16px; } }
 </style>
 
     <link rel="stylesheet" href="site-chrome.css?v=2">
@@ -152,12 +128,6 @@
 </div>
 
 <main id="overlay">
-  <section id="holidayBanner" aria-labelledby="holidayTitle">
-    <p class="eyebrow">A fresh little flurry</p>
-    <h1 id="holidayTitle">Welcome to December</h1>
-    <p>The lights are twinkling, the snow is falling, and a herd of holiday hippos has wandered somewhere wonderfully unexpected.</p>
-    <a href="https://gratitude-tree.krystalkaptures.chatgpt.site/holiday.html">Explore the Hippo Holiday Hideaway</a>
-  </section>
   <div id="topCard">
     <p id="dayLabel"></p>
     <p id="wordLabel">loading...</p>
@@ -1078,9 +1048,10 @@ const swirlingSnow = [];
 const prefersLessMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 let nextSnowAt = 0;
 
-function drawEvergreen(x, scale, lightPhase){
+function drawEvergreen(x, scale, lightPhase, variant){
+  const kind = variant || 'decorated';
   const baseY = groundY + 5;
-  const treeH = 142*scale;
+  const treeH = (kind === 'skinny' ? 166 : 142)*scale;
   const topY = baseY-treeH;
 
   ctx.fillStyle = 'rgba(18,40,55,.18)';
@@ -1091,14 +1062,20 @@ function drawEvergreen(x, scale, lightPhase){
   ctx.fillStyle = '#69483a';
   ctx.fillRect(x-6*scale, baseY-34*scale, 12*scale, 38*scale);
 
-  const tiers = [
+  const tiers = kind === 'skinny' ? [
+    { y:topY+28*scale, w:25*scale, h:42*scale },
+    { y:topY+56*scale, w:36*scale, h:48*scale },
+    { y:topY+87*scale, w:45*scale, h:53*scale },
+    { y:topY+118*scale, w:54*scale, h:56*scale },
+  ] : [
     { y:topY+24*scale, w:42*scale, h:43*scale },
     { y:topY+52*scale, w:59*scale, h:54*scale },
     { y:topY+84*scale, w:74*scale, h:62*scale },
   ];
   for (let i=0;i<tiers.length;i++){
     const t = tiers[i];
-    ctx.fillStyle = i===1 ? '#155d50' : '#0d5147';
+    const greens = kind === 'blue' ? ['#316b73','#3f7f82'] : ['#0d5147','#155d50'];
+    ctx.fillStyle = greens[i%2];
     ctx.beginPath();
     ctx.moveTo(x,t.y-t.h*.66);
     ctx.quadraticCurveTo(x-t.w*.12,t.y-t.h*.15,x-t.w,t.y+t.h*.32);
@@ -1114,35 +1091,64 @@ function drawEvergreen(x, scale, lightPhase){
     ctx.stroke();
   }
 
-  const ornaments = [
-    [-18,topY+50,'#ffd35c'],[20,topY+68,'#ff6b72'],[-35,topY+91,'#7de8ef'],
-    [6,topY+101,'#ffd35c'],[38,topY+110,'#ff6b72'],[-13,topY+127,'#7de8ef']
-  ];
-  for (let i=0;i<ornaments.length;i++){
-    const [ox,oy,color] = ornaments[i];
-    const glow = .55+.45*Math.sin(cloudTime*3+lightPhase+i);
-    ctx.shadowColor = color; ctx.shadowBlur = 7*glow;
-    ctx.fillStyle = color;
-    ctx.beginPath(); ctx.arc(x+ox*scale,oy,3.2*scale,0,Math.PI*2); ctx.fill();
-  }
-  ctx.shadowBlur = 0;
+  if (kind === 'decorated'){
+    const ornaments = [
+      [-18,topY+50,'#ffd35c'],[20,topY+68,'#ff6b72'],[-35,topY+91,'#7de8ef'],
+      [6,topY+101,'#ffd35c'],[38,topY+110,'#ff6b72'],[-13,topY+127,'#7de8ef']
+    ];
+    for (let i=0;i<ornaments.length;i++){
+      const [ox,oy,color] = ornaments[i];
+      const glow = .55+.45*Math.sin(cloudTime*3+lightPhase+i);
+      ctx.shadowColor = color; ctx.shadowBlur = 7*glow;
+      ctx.fillStyle = color;
+      ctx.beginPath(); ctx.arc(x+ox*scale,oy,3.2*scale,0,Math.PI*2); ctx.fill();
+    }
+    ctx.shadowBlur = 0;
 
-  ctx.fillStyle = '#fff3a5';
-  ctx.shadowColor = '#fff3a5'; ctx.shadowBlur = 12;
-  ctx.beginPath();
-  for (let p=0;p<10;p++){
-    const angle=-Math.PI/2+p*Math.PI*2/10;
-    const radius=p%2===0?8*scale:3.6*scale;
-    const px=x+Math.cos(angle)*radius, py=topY-4*scale+Math.sin(angle)*radius;
-    if (p===0) ctx.moveTo(px,py); else ctx.lineTo(px,py);
+    ctx.fillStyle = '#fff3a5';
+    ctx.shadowColor = '#fff3a5'; ctx.shadowBlur = 12;
+    ctx.beginPath();
+    for (let p=0;p<10;p++){
+      const angle=-Math.PI/2+p*Math.PI*2/10;
+      const radius=p%2===0?8*scale:3.6*scale;
+      const px=x+Math.cos(angle)*radius, py=topY-4*scale+Math.sin(angle)*radius;
+      if (p===0) ctx.moveTo(px,py); else ctx.lineTo(px,py);
+    }
+    ctx.closePath(); ctx.fill(); ctx.shadowBlur=0;
+  } else if (kind === 'blue'){
+    ctx.fillStyle='#dff7fb';
+    ctx.beginPath(); ctx.ellipse(x-16*scale,topY+63*scale,6*scale,3*scale,-.25,0,Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(x+20*scale,topY+98*scale,8*scale,3.5*scale,.2,0,Math.PI*2); ctx.fill();
   }
-  ctx.closePath(); ctx.fill(); ctx.shadowBlur=0;
+}
+
+function drawBirch(x,scale){
+  const baseY=groundY+5;
+  const topY=baseY-132*scale;
+  ctx.strokeStyle='#eef8fa'; ctx.lineWidth=9*scale; ctx.lineCap='round';
+  ctx.beginPath(); ctx.moveTo(x,baseY); ctx.lineTo(x-2*scale,topY); ctx.stroke();
+  ctx.lineWidth=4*scale;
+  ctx.beginPath();
+  ctx.moveTo(x-1*scale,topY+44*scale); ctx.lineTo(x-30*scale,topY+17*scale);
+  ctx.moveTo(x-2*scale,topY+68*scale); ctx.lineTo(x+34*scale,topY+29*scale);
+  ctx.moveTo(x-1*scale,topY+91*scale); ctx.lineTo(x-27*scale,topY+67*scale);
+  ctx.stroke();
+  ctx.strokeStyle='rgba(52,73,79,.72)'; ctx.lineWidth=2*scale;
+  for (let y=topY+22*scale;y<baseY-12*scale;y+=22*scale){
+    ctx.beginPath(); ctx.moveTo(x-5*scale,y); ctx.lineTo(x+2*scale,y-2*scale); ctx.stroke();
+  }
+  ctx.strokeStyle='rgba(242,251,253,.9)'; ctx.lineWidth=5*scale;
+  ctx.beginPath(); ctx.moveTo(x-30*scale,topY+17*scale); ctx.lineTo(x-17*scale,topY+29*scale); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(x+34*scale,topY+29*scale); ctx.lineTo(x+20*scale,topY+44*scale); ctx.stroke();
 }
 
 function drawHolidayTrees(){
-  tiled(560, .52, (x) => {
-    drawEvergreen(x+92, .82, 0);
-    drawEvergreen(x+360, .62, 2.1);
+  tiled(920,.52,(x)=>{
+    drawEvergreen(x+82,.82,0,'decorated');
+    drawEvergreen(x+314,.61,1.7,'blue');
+    drawBirch(x+505,.68);
+    drawEvergreen(x+720,.67,2.8,'skinny');
+    drawEvergreen(x+858,.48,4.2,'blue');
   });
 }
 
