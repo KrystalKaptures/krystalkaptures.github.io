@@ -57,7 +57,26 @@
   #debugPanel input{ width:56px; }
   #debugClock{ color:#fff; font-family:monospace,monospace; font-size:.8rem; margin-right:2px; }
 
-  #overlay{ position:relative; z-index:1; max-width:640px; margin:0 auto; padding:26px 16px 10px; text-align:center; }
+  #overlay{ position:relative; z-index:1; max-width:700px; margin:0 auto; padding:8px 16px 10px; text-align:center; }
+  #holidayBanner{ position:relative; overflow:hidden; margin:0 auto 12px; padding:14px 18px 13px;
+                  border:1px solid rgba(222,244,255,.52); border-radius:24px;
+                  background:linear-gradient(135deg,rgba(8,34,67,.87),rgba(15,78,88,.76));
+                  box-shadow:0 18px 50px rgba(2,15,36,.28),inset 0 1px rgba(255,255,255,.22);
+                  color:#f8fdff; backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); }
+  #holidayBanner::before,#holidayBanner::after{ position:absolute; top:7px; color:#fff7c6; opacity:.9; font-size:1rem; }
+  #holidayBanner::before{ content:'✦'; left:14px; transform:rotate(-12deg); }
+  #holidayBanner::after{ content:'✦'; right:14px; transform:rotate(12deg); }
+  #holidayBanner .eyebrow{ margin:0 0 2px; color:#aeefff; font:800 .66rem/1.2 Arial,sans-serif;
+                           letter-spacing:.16em; text-transform:uppercase; }
+  #holidayBanner h1{ margin:0; color:#fff; font:900 clamp(1.45rem,5vw,2.15rem)/1.05 Arial,sans-serif;
+                     letter-spacing:-.035em; text-shadow:0 2px 14px rgba(0,0,0,.35); }
+  #holidayBanner p{ margin:5px auto 9px; max-width:520px; color:#e8f8ff; font-size:.83rem; line-height:1.35; }
+  #holidayBanner a{ min-height:38px; padding:8px 15px; display:inline-flex; align-items:center; justify-content:center;
+                    border:1px solid rgba(255,255,255,.46); border-radius:999px; color:#103650;
+                    background:linear-gradient(#fffdf7,#e9fbff); box-shadow:0 6px 20px rgba(0,0,0,.2);
+                    font-size:.78rem; font-weight:900; text-decoration:none; transition:transform .18s,box-shadow .18s; }
+  #holidayBanner a:hover{ transform:translateY(-2px) rotate(-1deg); box-shadow:0 9px 24px rgba(0,0,0,.25); }
+  #holidayBanner a:focus-visible{ outline:3px solid #fff0a8; outline-offset:3px; }
   #topCard{ padding:10px 20px; }
   #dayLabel{ font-size:.7rem; letter-spacing:.12em; text-transform:uppercase;
              margin:8px 0 2px; opacity:.9; text-shadow:0 1px 8px rgba(0,0,0,.7); }
@@ -95,6 +114,12 @@
     #magicCloud{ transition:none; }
     #magicCloud.travelling{ animation:none; }
   }
+  @media (max-height:760px){
+    #holidayBanner{ padding:10px 16px; }
+    #holidayBanner p{ display:none; }
+    #holidayBanner a{ margin-top:7px; }
+    #topCard{ padding:4px 16px; }
+  }
 </style>
 
     <link rel="stylesheet" href="site-chrome.css?v=2">
@@ -103,7 +128,7 @@
 </head>
 <body>
 
-<a class="kk-skip-link" href="#main-content">Skip to the good stuff</a>
+<a class="kk-skip-link" href="#overlay">Skip to the good stuff</a>
 <header class="kk-site-header">
   <a class="kk-brand" href="index.html" aria-label="Krystal Kaptures home">
     <img src="assets/krystal-kaptures-logo-light.png" alt="Krystal Kaptures">
@@ -127,6 +152,12 @@
 </div>
 
 <main id="overlay">
+  <section id="holidayBanner" aria-labelledby="holidayTitle">
+    <p class="eyebrow">A fresh little flurry</p>
+    <h1 id="holidayTitle">Welcome to December</h1>
+    <p>The lights are twinkling, the snow is falling, and a herd of holiday hippos has wandered somewhere wonderfully unexpected.</p>
+    <a href="https://gratitude-tree.krystalkaptures.chatgpt.site/holiday.html">Explore the Hippo Holiday Hideaway</a>
+  </section>
   <div id="topCard">
     <p id="dayLabel"></p>
     <p id="wordLabel">loading...</p>
@@ -495,7 +526,7 @@ function triggerCelebration(key, reason){
   bubble.classList.add('show');
   launchFirework(W*feetXFrac + rand(-70,70));
   launchFirework(W*feetXFrac + rand(-150,150));
-  startLeafDance();
+  startSnowSwirl();
 }
 
 function startRoutine(){
@@ -1019,264 +1050,205 @@ function drawClouds(){
   }
 }
 
-/* ---------- simple parallax hills ---------- */
+/* ---------- snowy parallax hills ---------- */
 function drawHills(){
-  ctx.fillStyle = 'rgba(20,50,30,0.55)';
+  ctx.fillStyle = 'rgba(67,94,123,0.68)';
   tiled(340, 0.20, (x,p) => {
     ctx.beginPath();
     ctx.ellipse(x+p*0.5, groundY+24, p*0.62, 60, 0, Math.PI, 0);
     ctx.fill();
   });
-  ctx.fillStyle = 'rgba(30,70,40,0.6)';
+  ctx.fillStyle = 'rgba(186,218,232,0.88)';
   tiled(260, 0.35, (x,p) => {
     ctx.beginPath();
     ctx.ellipse(x+p*0.5, groundY+18, p*0.6, 46, 0, Math.PI, 0);
     ctx.fill();
   });
+  ctx.fillStyle = 'rgba(245,252,255,0.7)';
+  tiled(260, 0.35, (x,p) => {
+    ctx.beginPath();
+    ctx.ellipse(x+p*0.44, groundY-5, p*0.34, 15, -0.06, Math.PI, 0);
+    ctx.fill();
+  });
 }
 
-/* ---------- autumn trees + windblown leaves ---------- */
-const AUTUMN_COLORS = ['#f6bd38','#ee8a2d','#d95d39','#b83b32','#d97b29','#f2a93b'];
-const autumnLeaves = [];
-const dancingLeaves = [];
+/* ---------- decorated evergreens + falling snow ---------- */
+const snowflakes = [];
+const swirlingSnow = [];
 const prefersLessMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-let nextLeafAt = 0;
+let nextSnowAt = 0;
 
-function drawAutumnTree(x, scale, canopyOffset){
+function drawEvergreen(x, scale, lightPhase){
   const baseY = groundY + 5;
-  const trunkH = 105*scale;
-  const trunkW = 15*scale;
-  const topY = baseY-trunkH;
+  const treeH = 142*scale;
+  const topY = baseY-treeH;
 
-  ctx.fillStyle = 'rgba(32,25,20,.16)';
+  ctx.fillStyle = 'rgba(18,40,55,.18)';
   ctx.beginPath();
-  ctx.ellipse(x, baseY+3, 34*scale, 8*scale, 0, 0, Math.PI*2);
+  ctx.ellipse(x, baseY+3, 42*scale, 9*scale, 0, 0, Math.PI*2);
   ctx.fill();
 
-  ctx.strokeStyle = '#69432e';
-  ctx.lineCap = 'round';
-  ctx.lineWidth = 7*scale;
-  ctx.beginPath();
-  ctx.moveTo(x, baseY);
-  ctx.lineTo(x+canopyOffset*.25, topY+25*scale);
-  ctx.moveTo(x+canopyOffset*.12, topY+48*scale);
-  ctx.lineTo(x-22*scale, topY+23*scale);
-  ctx.moveTo(x+canopyOffset*.2, topY+39*scale);
-  ctx.lineTo(x+25*scale, topY+13*scale);
-  ctx.stroke();
+  ctx.fillStyle = '#69483a';
+  ctx.fillRect(x-6*scale, baseY-34*scale, 12*scale, 38*scale);
 
-  ctx.fillStyle = '#7c5034';
-  ctx.beginPath();
-  ctx.moveTo(x-trunkW/2, baseY);
-  ctx.lineTo(x-trunkW*.32+canopyOffset*.22, topY+17*scale);
-  ctx.lineTo(x+trunkW*.36+canopyOffset*.22, topY+17*scale);
-  ctx.lineTo(x+trunkW/2, baseY);
-  ctx.closePath();
-  ctx.fill();
-
-  const crownX = x+canopyOffset;
-  const crownY = topY+5*scale;
-  const blobs = [
-    [-31,-3,31,25,0], [0,-20,34,28,1], [32,-3,30,24,2],
-    [-17,20,34,25,3], [18,20,36,25,4], [2,3,39,31,5]
+  const tiers = [
+    { y:topY+24*scale, w:42*scale, h:43*scale },
+    { y:topY+52*scale, w:59*scale, h:54*scale },
+    { y:topY+84*scale, w:74*scale, h:62*scale },
   ];
-  for (const b of blobs){
-    ctx.fillStyle = AUTUMN_COLORS[b[4]];
+  for (let i=0;i<tiers.length;i++){
+    const t = tiers[i];
+    ctx.fillStyle = i===1 ? '#155d50' : '#0d5147';
     ctx.beginPath();
-    ctx.ellipse(crownX+b[0]*scale, crownY+b[1]*scale, b[2]*scale, b[3]*scale, 0, 0, Math.PI*2);
+    ctx.moveTo(x,t.y-t.h*.66);
+    ctx.quadraticCurveTo(x-t.w*.12,t.y-t.h*.15,x-t.w,t.y+t.h*.32);
+    ctx.quadraticCurveTo(x,t.y+t.h*.18,x+t.w,t.y+t.h*.32);
+    ctx.quadraticCurveTo(x+t.w*.12,t.y-t.h*.15,x,t.y-t.h*.66);
     ctx.fill();
+    ctx.strokeStyle = 'rgba(226,246,255,.72)';
+    ctx.lineWidth = 4*scale;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(x-t.w*.72,t.y+t.h*.19);
+    ctx.quadraticCurveTo(x,t.y+t.h*.33,x+t.w*.72,t.y+t.h*.19);
+    ctx.stroke();
   }
 
-  // A few tiny canopy highlights keep the trees lively instead of blob-like.
-  ctx.globalAlpha = .55;
-  ctx.fillStyle = '#ffd66b';
-  ctx.beginPath(); ctx.arc(crownX-22*scale,crownY-14*scale,7*scale,0,7); ctx.fill();
-  ctx.beginPath(); ctx.arc(crownX+22*scale,crownY+9*scale,6*scale,0,7); ctx.fill();
-  ctx.globalAlpha = 1;
+  const ornaments = [
+    [-18,topY+50,'#ffd35c'],[20,topY+68,'#ff6b72'],[-35,topY+91,'#7de8ef'],
+    [6,topY+101,'#ffd35c'],[38,topY+110,'#ff6b72'],[-13,topY+127,'#7de8ef']
+  ];
+  for (let i=0;i<ornaments.length;i++){
+    const [ox,oy,color] = ornaments[i];
+    const glow = .55+.45*Math.sin(cloudTime*3+lightPhase+i);
+    ctx.shadowColor = color; ctx.shadowBlur = 7*glow;
+    ctx.fillStyle = color;
+    ctx.beginPath(); ctx.arc(x+ox*scale,oy,3.2*scale,0,Math.PI*2); ctx.fill();
+  }
+  ctx.shadowBlur = 0;
+
+  ctx.fillStyle = '#fff3a5';
+  ctx.shadowColor = '#fff3a5'; ctx.shadowBlur = 12;
+  ctx.beginPath();
+  for (let p=0;p<10;p++){
+    const angle=-Math.PI/2+p*Math.PI*2/10;
+    const radius=p%2===0?8*scale:3.6*scale;
+    const px=x+Math.cos(angle)*radius, py=topY-4*scale+Math.sin(angle)*radius;
+    if (p===0) ctx.moveTo(px,py); else ctx.lineTo(px,py);
+  }
+  ctx.closePath(); ctx.fill(); ctx.shadowBlur=0;
 }
 
-function drawAutumnTrees(){
+function drawHolidayTrees(){
   tiled(560, .52, (x) => {
-    drawAutumnTree(x+92, .92, -5);
-    drawAutumnTree(x+360, .68, 5);
+    drawEvergreen(x+92, .82, 0);
+    drawEvergreen(x+360, .62, 2.1);
   });
 }
 
-function spawnAutumnLeaf(){
-  const fromSide = Math.random() < .28;
-  autumnLeaves.push({
-    x: fromSide ? -18 : rand(-20,W+20),
-    y: fromSide ? rand(H*.12,groundY*.68) : rand(-40,H*.18),
-    vx: rand(18,52),
-    vy: rand(24,54),
+function spawnSnowflake(){
+  snowflakes.push({
+    x:rand(-20,W+20), y:rand(-30,H*.1), vx:rand(-9,9), vy:rand(22,55),
     sway: rand(0,Math.PI*2),
-    swaySpeed: rand(1.8,3.8),
-    rotation: rand(0,Math.PI*2),
-    spin: rand(-4.5,4.5),
-    size: rand(5,9),
-    color: pick(AUTUMN_COLORS),
-    layer: Math.random() < .72 ? 'back' : 'front'
+    swaySpeed:rand(.8,2.2), size:rand(1.5,5.5),
+    alpha:rand(.5,.98), layer:Math.random()<.72?'back':'front'
   });
 }
 
-function startLeafDance(){
-  const count = prefersLessMotion ? 8 : 28;
+function startSnowSwirl(){
+  const count = prefersLessMotion ? 8 : 34;
   for (let i=0;i<count;i++){
-    dancingLeaves.push({
-      angle: (i/count)*Math.PI*2 + rand(-.12,.12),
-      radius: rand(38,82),
-      height: rand(-42,42),
-      speed: rand(1.5,2.5) * (Math.random()<.5 ? -1 : 1),
-      phase: rand(0,Math.PI*2),
-      rotation: rand(0,Math.PI*2),
-      spin: rand(-5,5),
-      size: rand(6,10),
-      color: pick(AUTUMN_COLORS),
-      life: 0,
-      maxLife: rand(7.5,10)
+    swirlingSnow.push({
+      angle:(i/count)*Math.PI*2+rand(-.12,.12), radius:rand(35,88), height:rand(-48,48),
+      speed:rand(1.2,2.2)*(Math.random()<.5?-1:1), phase:rand(0,Math.PI*2),
+      size:rand(2,5.5), life:0, maxLife:rand(6.5,9)
     });
   }
 }
 
-function updateAutumnLeaves(dt){
-  const maxLeaves = prefersLessMotion ? 8 : Math.max(18, Math.min(42, Math.round(W/34)));
+function updateSnow(dt){
+  const maxSnow = prefersLessMotion ? 18 : Math.max(48,Math.min(120,Math.round(W/12)));
   const now = performance.now();
-  if (autumnLeaves.length < maxLeaves && now >= nextLeafAt){
-    spawnAutumnLeaf();
-    nextLeafAt = now + (prefersLessMotion ? rand(900,1500) : rand(170,420));
+  if (snowflakes.length < maxSnow && now >= nextSnowAt){
+    spawnSnowflake();
+    nextSnowAt=now+(prefersLessMotion?rand(300,550):rand(45,110));
   }
-
-  const gust = 18 + Math.sin(cloudTime*.72)*16 + (celebratingKey ? 42 : 0);
-  for (let i=autumnLeaves.length-1;i>=0;i--){
-    const leaf = autumnLeaves[i];
-    leaf.sway += leaf.swaySpeed*dt;
-    leaf.rotation += leaf.spin*dt;
-    leaf.x += (leaf.vx + gust + Math.sin(leaf.sway)*24)*dt;
-    leaf.y += (leaf.vy + Math.cos(leaf.sway*.7)*10)*dt;
-    if (leaf.y > H+24 || leaf.x > W+40) autumnLeaves.splice(i,1);
+  for (let i=snowflakes.length-1;i>=0;i--){
+    const flake=snowflakes[i];
+    flake.sway+=flake.swaySpeed*dt;
+    flake.x+=(flake.vx+Math.sin(flake.sway)*12)*dt;
+    flake.y+=flake.vy*dt;
+    if (flake.y>H+12 || flake.x<-30 || flake.x>W+30) snowflakes.splice(i,1);
   }
-
-  for (let i=dancingLeaves.length-1;i>=0;i--){
-    const leaf = dancingLeaves[i];
-    leaf.life += dt;
-    leaf.angle += leaf.speed*dt;
-    leaf.rotation += leaf.spin*dt;
-    if (leaf.life >= leaf.maxLife) dancingLeaves.splice(i,1);
+  for (let i=swirlingSnow.length-1;i>=0;i--){
+    const flake=swirlingSnow[i];
+    flake.life+=dt; flake.angle+=flake.speed*dt;
+    if (flake.life>=flake.maxLife) swirlingSnow.splice(i,1);
   }
 }
 
-function drawLeaf(x,y,size,rotation,color,alpha){
-  ctx.save();
-  ctx.translate(x,y);
-  ctx.rotate(rotation);
-  ctx.globalAlpha = alpha == null ? 1 : alpha;
-  ctx.fillStyle = color;
-  ctx.beginPath();
-  ctx.moveTo(-size,0);
-  ctx.quadraticCurveTo(-size*.2,-size*.78,size,0);
-  ctx.quadraticCurveTo(-size*.2,size*.78,-size,0);
-  ctx.fill();
-  ctx.strokeStyle = 'rgba(91,48,30,.45)';
-  ctx.lineWidth = 1;
-  ctx.beginPath(); ctx.moveTo(-size*.65,0); ctx.lineTo(size*.75,0); ctx.stroke();
-  ctx.restore();
+function drawSnowflake(x,y,size,alpha){
+  ctx.fillStyle=`rgba(255,255,255,${alpha})`;
+  ctx.shadowColor='rgba(195,234,255,.8)'; ctx.shadowBlur=size>3?5:2;
+  ctx.beginPath(); ctx.arc(x,y,size,0,Math.PI*2); ctx.fill(); ctx.shadowBlur=0;
 }
 
-function drawAutumnLeaves(layer){
-  for (const leaf of autumnLeaves){
-    if (leaf.layer !== layer) continue;
-    drawLeaf(leaf.x,leaf.y,leaf.size,leaf.rotation,leaf.color,layer==='front'?.9:.72);
+function drawSnow(layer){
+  for (const flake of snowflakes){
+    if (flake.layer!==layer) continue;
+    drawSnowflake(flake.x,flake.y,flake.size,flake.alpha*(layer==='front'?1:.75));
   }
 }
 
-function drawDancingLeaves(front){
+function drawSwirlingSnow(front){
   const centerX = cloudRide.riderX || W*feetXFrac;
   const centerY = (cloudRide.riderFeetY || groundY+10) - dispHeight()*.52;
-  for (const leaf of dancingLeaves){
-    const isFront = Math.sin(leaf.angle) >= 0;
+  for (const flake of swirlingSnow){
+    const isFront=Math.sin(flake.angle)>=0;
     if (isFront !== front) continue;
-    const fadeIn = Math.min(1,leaf.life/.35);
-    const fadeOut = Math.min(1,(leaf.maxLife-leaf.life)/1.2);
-    const pulse = 1 + Math.sin(leaf.life*3+leaf.phase)*.14;
-    const x = centerX + Math.cos(leaf.angle)*leaf.radius*pulse;
-    const y = centerY + leaf.height + Math.sin(leaf.angle)*leaf.radius*.42;
-    drawLeaf(x,y,leaf.size,leaf.rotation,leaf.color,Math.max(0,fadeIn*fadeOut));
+    const fadeIn=Math.min(1,flake.life/.35);
+    const fadeOut=Math.min(1,(flake.maxLife-flake.life)/1.1);
+    const pulse=1+Math.sin(flake.life*3+flake.phase)*.14;
+    const x=centerX+Math.cos(flake.angle)*flake.radius*pulse;
+    const y=centerY+flake.height+Math.sin(flake.angle)*flake.radius*.42;
+    drawSnowflake(x,y,flake.size,Math.max(0,fadeIn*fadeOut));
   }
 }
 
 /* ---------- ground ---------- */
 function drawGround(){
-  // base grass
-  ctx.fillStyle = '#2f6b3a';
+  // deep icy base beneath the snow
+  ctx.fillStyle = '#b8ddea';
   ctx.fillRect(0, groundY, W, H - groundY);
 
-  // path/trail
-  ctx.fillStyle = '#8a7650';
-  ctx.fillRect(0, groundY + 4, W, 14);
-  ctx.fillStyle = '#7d6a48';
-  ctx.fillRect(0, groundY + 7, W, 8);
+  // a soft walking trail pressed into the fresh snow
+  const snow = ctx.createLinearGradient(0,groundY,0,H);
+  snow.addColorStop(0,'#fbfeff'); snow.addColorStop(1,'#d8eef6');
+  ctx.fillStyle=snow; ctx.fillRect(0,groundY,W,H-groundY);
+  ctx.fillStyle='rgba(112,159,181,.2)'; ctx.fillRect(0,groundY+10,W,11);
+  ctx.fillStyle='rgba(255,255,255,.58)'; ctx.fillRect(0,groundY+9,W,5);
 
-  // grass tufts
-  ctx.fillStyle = '#3c8246';
-  tiled(42, 1, (x) => {
-    ctx.beginPath();
-    ctx.moveTo(x + 8, groundY + 20);
-    ctx.lineTo(x + 11, groundY + 8);
-    ctx.lineTo(x + 14, groundY + 20);
-    ctx.fill();
-  });
-
-  // second grass layer
-  ctx.fillStyle = '#327837';
-  tiled(63, 1.1, (x) => {
-    ctx.beginPath();
-    ctx.moveTo(x + 4, groundY + 22);
-    ctx.lineTo(x + 7, groundY + 13);
-    ctx.lineTo(x + 10, groundY + 22);
-    ctx.fill();
-  });
-
-  // wildflowers
-  tiled(97, 1, (x) => {
-    ctx.fillStyle = '#f2c94c';
-    ctx.beginPath(); ctx.arc(x + 30, groundY + 28, 2.4, 0, 7); ctx.fill();
-  });
-  tiled(131, 1, (x) => {
-    ctx.fillStyle = '#e87fa0';
-    ctx.beginPath(); ctx.arc(x + 50, groundY + 32, 2.0, 0, 7); ctx.fill();
-  });
-  tiled(173, 1, (x) => {
-    ctx.fillStyle = '#a7d8f0';
-    ctx.beginPath(); ctx.arc(x + 20, groundY + 26, 1.8, 0, 7); ctx.fill();
+  // tiny peppermint trail markers
+  tiled(156,1,(x)=>{
+    ctx.save(); ctx.translate(x+42,groundY+32); ctx.rotate(-.12);
+    ctx.strokeStyle='#f7fbff'; ctx.lineWidth=4; ctx.lineCap='round';
+    ctx.beginPath(); ctx.moveTo(0,9); ctx.lineTo(0,-6); ctx.arc(5,-6,5,Math.PI,0); ctx.stroke();
+    ctx.strokeStyle='#e95461'; ctx.lineWidth=1.8;
+    ctx.beginPath(); ctx.moveTo(-2,5); ctx.lineTo(2,2); ctx.moveTo(-2,-1); ctx.lineTo(2,-4); ctx.stroke();
+    ctx.restore();
   });
 }
 
-/* ---------- foreground grass (closest layer, in front of character, bottom of view) ---------- */
-function drawForegroundGrass(){
+/* ---------- foreground snowdrifts ---------- */
+function drawForegroundSnow(){
   const bottom = H;
-  ctx.fillStyle = '#286e32';
-  tiled(30, 1.3, (x) => {
-    ctx.beginPath();
-    ctx.moveTo(x, bottom);
-    ctx.lineTo(x + 5, bottom - 45);
-    ctx.lineTo(x + 10, bottom);
-    ctx.fill();
+  ctx.fillStyle='#c8e4ee';
+  tiled(190,1.25,(x,p)=>{
+    ctx.beginPath(); ctx.ellipse(x+p*.5,bottom+8,p*.72,48,0,Math.PI,0); ctx.fill();
   });
-  ctx.fillStyle = '#1f5a28';
-  tiled(44, 1.5, (x) => {
-    ctx.beginPath();
-    ctx.moveTo(x + 8, bottom);
-    ctx.lineTo(x + 13, bottom - 55);
-    ctx.lineTo(x + 18, bottom);
-    ctx.fill();
-  });
-  ctx.fillStyle = '#37823c';
-  tiled(52, 1.4, (x) => {
-    ctx.beginPath();
-    ctx.moveTo(x + 3, bottom);
-    ctx.lineTo(x + 7, bottom - 35);
-    ctx.lineTo(x + 11, bottom);
-    ctx.fill();
+  ctx.fillStyle='#eef9fc';
+  tiled(240,1.45,(x,p)=>{
+    ctx.beginPath(); ctx.ellipse(x+p*.5,bottom+13,p*.7,37,0,Math.PI,0); ctx.fill();
   });
 }
 
@@ -1293,6 +1265,27 @@ function drawMagicCloud(){
   ctx.shadowBlur = interactive ? 18 : 10;
   ctx.fillText('☁️', cloudRide.cloudX, cloudRide.cloudY);
   ctx.restore();
+}
+
+function drawHolidayLights(){
+  const colors=['#ff6f7d','#ffe477','#75e6ee','#bca7ff'];
+  const sagY=Math.min(150,H*.17);
+  ctx.strokeStyle='rgba(22,66,64,.8)'; ctx.lineWidth=2.2;
+  ctx.beginPath();
+  for (let x=0;x<=W+20;x+=20){
+    const y=28+Math.sin((x/W)*Math.PI)*sagY*.32;
+    if (x===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+  }
+  ctx.stroke();
+  for (let x=22,i=0;x<W;x+=43,i++){
+    const y=28+Math.sin((x/W)*Math.PI)*sagY*.32;
+    const color=colors[i%colors.length];
+    const glow=.65+.35*Math.sin(cloudTime*3+i*.9);
+    ctx.shadowColor=color; ctx.shadowBlur=10*glow;
+    ctx.fillStyle=color;
+    ctx.beginPath(); ctx.ellipse(x,y+7,4.5,7,0,0,Math.PI*2); ctx.fill();
+  }
+  ctx.shadowBlur=0;
 }
 
 function drawKrystal(){
@@ -1346,10 +1339,8 @@ function update(dt, isNight){
   updateToasts(dt);
   updateBellTower(dt);
   updateBirds(dt, isNight);
-  updateButterflies(dt, isNight);
-  updateFireflies(dt, isNight);
   updateShootingStars(dt, isNight);
-  updateAutumnLeaves(dt);
+  updateSnow(dt);
 
   // Krystal always moves forward
   scroll += SPEED*dt;
@@ -1376,20 +1367,19 @@ function draw(sky){
   drawSky(sky);
   drawShootingStars();
   drawClouds();
+  drawHolidayLights();
   drawBirds();
   drawHills();
   drawBellTower();
-  drawAutumnTrees();
-  drawAutumnLeaves('back');
+  drawHolidayTrees();
+  drawSnow('back');
   drawGround();
-  drawFireflies();
   drawMagicCloud();
-  drawDancingLeaves(false);
+  drawSwirlingSnow(false);
   drawKrystal();
-  drawDancingLeaves(true);
-  drawButterflies();
-  drawForegroundGrass();
-  drawAutumnLeaves('front');
+  drawSwirlingSnow(true);
+  drawForegroundSnow();
+  drawSnow('front');
   drawFireworks();
   drawSparkles();
   drawToasts();
