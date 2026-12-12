@@ -101,13 +101,6 @@
           <a href="day/index.html">Find today’s feeling <span aria-hidden="true">→</span></a>
         </article>
 
-        <article class="project-card play-card">
-          <span class="card-icon" aria-hidden="true">✦</span>
-          <p class="card-kicker">Follow the curiosity</p>
-          <h3>Small digital worlds</h3>
-          <p>From pixel adventures to odd little tools, I like building playful corners of the internet where useful things can still have personality—and surprises are always welcome.</p>
-          <a href="https://moonlit-manor-hunt.krystalkaptures.chatgpt.site/">Visit Gratitude Grove <span aria-hidden="true">→</span></a>
-        </article>
       </div>
     </section>
 
@@ -172,7 +165,9 @@
     const miniTally = document.querySelector('#mini-tally');
     const miniStorageKey = 'kk-funtimes-catches-v1';
     const miniVisitKey = 'kk-funtimes-visit-catches-v1';
+    const miniEventsKey = 'kk-funtimes-events-v2';
     let miniTimeKey = '';
+    let miniMomentKey = '';
 
     function getMiniCatches() {
       try {
@@ -206,6 +201,7 @@
       miniClock.textContent = now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
       miniClock.dateTime = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
       miniTimeKey = `${now.getHours() % 12 || 12}:${String(now.getMinutes()).padStart(2, '0')}`;
+      miniMomentKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}-${miniTimeKey}-${now.getHours() >= 12 ? 'PM' : 'AM'}`;
       const isFunTime = isMiniFunTime(miniTimeKey);
       miniWidget.classList.toggle('is-funtime', isFunTime);
       miniIndicator.textContent = isFunTime ? '✦' : '';
@@ -230,7 +226,7 @@
       const catches = getMiniCatches();
       let caughtThisVisit = [];
       try { caughtThisVisit = JSON.parse(sessionStorage.getItem(miniVisitKey)) || []; } catch {}
-      if (!caughtThisVisit.includes(miniTimeKey)) {
+      if (!caughtThisVisit.includes(miniMomentKey)) {
         const now = new Date().toISOString();
         const existing = catches.find((caught) => caught.key === miniTimeKey);
         if (existing) {
@@ -239,9 +235,12 @@
         } else {
           catches.push({ key: miniTimeKey, count: 1, reason: 'Caught from the tiny About page clock.', lastCaughtAt: now });
         }
-        caughtThisVisit.push(miniTimeKey);
+        caughtThisVisit.push(miniMomentKey);
         try {
+          const events = JSON.parse(localStorage.getItem(miniEventsKey)) || [];
+          events.push({ at: now, timeKey: miniTimeKey, count: 1 });
           localStorage.setItem(miniStorageKey, JSON.stringify(catches));
+          localStorage.setItem(miniEventsKey, JSON.stringify(events.slice(-1000)));
           sessionStorage.setItem(miniVisitKey, JSON.stringify(caughtThisVisit));
         } catch {}
       }

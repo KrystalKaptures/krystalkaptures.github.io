@@ -11,16 +11,15 @@
     </script>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Catch satisfying patterns on the clock and turn them into tiny celebrations.">
+    <meta name="description" content="Watch the clock for satisfying patterns and join a tiny, browser-local celebration.">
     <meta name="theme-color" content="#071126">
     <link rel="icon" type="image/png" href="../favicon.png">
-    <link rel="stylesheet" href="style.css?v=2">
-  <link rel="stylesheet" href="../site-chrome.css?v=2">
+    <link rel="stylesheet" href="style.css?v=4">
+    <link rel="stylesheet" href="../site-chrome.css?v=2">
     <title>FunTimes | Krystal Kaptures</title>
 </head>
 <body>
     <a class="kk-skip-link" href="#main-content">Skip to the good stuff</a>
-    <div class="aurora" aria-hidden="true"></div>
 
     <header class="kk-site-header">
         <a class="kk-brand" href="../index.html" aria-label="Krystal Kaptures home">
@@ -36,72 +35,125 @@
 
     <main id="main-content">
         <section class="intro" aria-labelledby="page-title">
-            <p class="eyebrow">Notice the pattern</p>
-            <h1 id="page-title">Fun<span>Times</span></h1>
-            <p>When the clock clicks into a satisfying pattern, pause for one tiny celebration.</p>
+            <div>
+                <p class="eyebrow">The tiny-time network</p>
+                <h1 id="page-title">Fun<span>Times</span></h1>
+            </div>
+            <p>When the clock clicks into a satisfying pattern, pause for one tiny celebration. This first signal lives right in your browser.</p>
         </section>
 
-        <section class="clock-stage" aria-label="Current time and celebration controls">
-            <div class="orbit orbit-one" aria-hidden="true"></div>
-            <div class="orbit orbit-two" aria-hidden="true"></div>
-            <div class="clock-card" id="clock-card">
-                <div class="clock-topline">
-                    <span class="live-dot" aria-hidden="true"></span>
-                    <span id="clock-state">watching for a FunTime</span>
-                </div>
-                <time class="time-display" id="time-12" datetime="">--:--</time>
-                <div class="period-display" id="period">--</div>
-                <time class="date-display" id="date-12" datetime=""></time>
-
-                <div class="timing-board">
-                    <div class="timing-cell">
-                        <span>Next FunTime</span>
-                        <strong id="next-funtime">--:--</strong>
-                        <small id="next-countdown">calculating…</small>
+        <section class="dashboard" aria-label="FunTimes live dashboard">
+            <details class="window clock-window" open>
+                <summary class="window-bar">
+                    <span>KT_CLOCK.EXE</span>
+                    <span class="window-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+                </summary>
+                <div class="clock-panel">
+                    <div class="clock-status">
+                        <span class="live-dot" aria-hidden="true"></span>
+                        <span id="clock-state">watching for a FunTime</span>
                     </div>
-                    <div class="timing-cell">
-                        <span>Last celebrated</span>
-                        <strong id="last-funtime">None yet</strong>
-                        <small id="last-celebrated">Your first catch is waiting.</small>
+                    <div class="clock-readout">
+                        <time id="time-12" datetime="">--:--</time>
+                        <span id="period">--</span>
                     </div>
-                </div>
+                    <time class="date-display" id="date-12" datetime=""></time>
 
-                <div class="moment-copy" aria-live="polite">
-                    <strong id="celebration-title">The next little pattern is on its way.</strong>
-                    <span id="celebration-reason">Keep the clock nearby and we’ll catch it together.</span>
-                </div>
+                    <div class="moment-copy" aria-live="polite">
+                        <strong id="celebration-title">The next little pattern is on its way.</strong>
+                        <span id="celebration-reason">Keep this window nearby and we’ll catch it together.</span>
+                    </div>
 
-                <button class="catch-button" id="catch-button" type="button" disabled>
-                    <span class="catch-button-icon" aria-hidden="true">✦</span>
-                    <span id="catch-button-label">Waiting for a FunTime</span>
-                </button>
-                <p class="button-hint">The button wakes up when a real FunTime arrives.</p>
-                <button class="tally-link clock-tally" id="tally-button" type="button" aria-haspopup="dialog">
-                    Funtimes Caught <span id="caught-count">0</span>
-                </button>
+                    <button class="catch-button" id="catch-button" type="button" disabled>
+                        <span aria-hidden="true">✦</span>
+                        <span id="catch-button-label">Waiting for a FunTime</span>
+                    </button>
+                    <p class="button-hint">The button wakes up when a real FunTime arrives.</p>
+                </div>
+            </details>
+
+            <div class="dashboard-side">
+                <details class="window next-window" open>
+                    <summary class="window-bar"><span>NEXT_SIGNAL.DAT</span></summary>
+                    <div class="next-grid">
+                        <div>
+                            <span>Next FunTime</span>
+                            <strong id="next-funtime">--:--</strong>
+                            <small id="next-countdown">calculating…</small>
+                        </div>
+                        <div>
+                            <span>Last celebrated</span>
+                            <strong id="last-funtime">None yet</strong>
+                            <small id="last-celebrated">Your first catch is waiting.</small>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="window counter-window" open>
+                    <summary class="window-bar"><span>CELEBRATION_COUNTER</span></summary>
+                    <div class="counter-body">
+                        <span class="counter-label">All celebrations on this browser</span>
+                        <div class="odometer" id="celebration-odometer" aria-label="0 celebrations">
+                            <span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span>
+                        </div>
+                        <button class="text-button" id="tally-button" type="button" aria-haspopup="dialog">Open the tally archive</button>
+                    </div>
+                </details>
             </div>
         </section>
 
-        <section class="controls-shell" aria-label="Personalize FunTimes">
-            <div class="controls-heading">
+        <section class="stats-grid" aria-label="Browser activity summary">
+            <article class="stat-tile">
+                <span>Here now</span>
+                <strong id="active-count">1</strong>
+                <small id="active-label">active tab on this browser</small>
+            </article>
+            <article class="stat-tile">
+                <span>Visits here</span>
+                <strong id="visit-count">1</strong>
+                <small>sessions saved on this browser</small>
+            </article>
+            <article class="stat-tile stat-wide">
                 <div>
-                    <p class="eyebrow">Make it yours</p>
-                    <h2>Edit the vibe</h2>
+                    <span>Local signal</span>
+                    <strong>ON AIR</strong>
                 </div>
-                <button class="reset-button" id="reset-look" type="button">Reset</button>
-            </div>
+                <p>Counts stay private to this browser for now. Shared live totals and sign-in can plug into this dashboard next.</p>
+            </article>
+        </section>
 
+        <details class="window chart-window" open>
+            <summary class="window-bar"><span>ACTIVITY_7D.GRAPH</span></summary>
+            <div class="chart-heading">
+                <div>
+                    <p class="eyebrow">A week of tiny moments</p>
+                    <h2 id="chart-title">Celebration activity</h2>
+                </div>
+                <span class="chart-total"><strong id="week-count">0</strong> this week</span>
+            </div>
+            <div class="history-chart" id="history-chart" role="img" aria-label="No celebrations recorded in the last seven days"></div>
+        </details>
+
+        <details class="window customize-window" open>
+            <summary class="window-bar"><span>CELEBRATION_CONTROL.EXE</span></summary>
+            <div class="customize-heading">
+                <div>
+                    <p class="eyebrow">Make the moment yours</p>
+                    <h2 id="customize-title">Tune the celebration</h2>
+                </div>
+                <button class="reset-button" id="reset-look" type="button">Reset controls</button>
+            </div>
             <div class="customizer-grid">
                 <label class="color-control">
                     <span>Night sky</span>
-                    <span class="color-input-wrap"><input id="background-color" type="color" value="#071126"><span>change</span></span>
+                    <span class="color-input-wrap"><input id="background-color" type="color" value="#061021"><span>change</span></span>
                 </label>
                 <label class="color-control">
                     <span>Magic glow</span>
-                    <span class="color-input-wrap"><input id="accent-color" type="color" value="#79e6ff"><span>change</span></span>
+                    <span class="color-input-wrap"><input id="accent-color" type="color" value="#76e4ff"><span>change</span></span>
                 </label>
                 <fieldset class="effect-control">
-                    <legend>Celebration</legend>
+                    <legend>Celebration style</legend>
                     <div class="segmented" id="effect-options">
                         <label><input type="radio" name="effect" value="confetti" checked><span>Confetti</span></label>
                         <label><input type="radio" name="effect" value="sparkles"><span>Sparkles</span></label>
@@ -113,33 +165,26 @@
                     <input id="celebration-message" type="text" maxlength="42" value="FunTime caught!" placeholder="FunTime caught!">
                 </label>
             </div>
-
-            <div class="embed-note">
-                <span aria-hidden="true">◉</span>
-                <p><strong>Streamer mode ready.</strong> Add this page as an OBS browser source with <code>?embed=1</code> for a clean clock overlay.</p>
-                <button id="copy-embed" type="button">Copy embed link</button>
-            </div>
-
             <div class="debug-tools" id="debug-tools" hidden aria-label="Debug tools">
                 <strong>Debug tools</strong>
                 <input id="debug-time" type="text" inputmode="numeric" placeholder="1:23" aria-label="Debug time">
                 <button id="debug-warp" type="button">Warp time</button>
                 <button id="debug-celebrate" type="button">Test burst</button>
             </div>
-        </section>
+        </details>
     </main>
 
     <dialog class="caught-dialog" id="caught-dialog" aria-labelledby="caught-title">
         <div class="dialog-topline">
             <div>
                 <p class="eyebrow">Your tiny archive</p>
-                <h2 id="caught-title"><span id="dialog-count">0</span> Funtimes Caught</h2>
+                <h2 id="caught-title"><span id="dialog-count">0</span> FunTimes caught</h2>
             </div>
-            <button class="close-dialog" id="close-dialog" type="button" aria-label="Close caught Funtimes">×</button>
+            <button class="close-dialog" id="close-dialog" type="button" aria-label="Close caught FunTimes">×</button>
         </div>
-        <p class="dialog-intro">One row per clock time. Each visit can add one new tally mark to that time.</p>
+        <p class="dialog-intro">One row per clock time. Each real moment can add one new mark.</p>
         <ol class="caught-list" id="caught-list"></ol>
-        <button class="clear-history" id="clear-history" type="button">Clear my tally</button>
+        <button class="clear-history" id="clear-history" type="button">Clear my local tally</button>
     </dialog>
 
     <div class="celebration-layer" id="celebration-layer" aria-hidden="true"></div>
@@ -155,6 +200,6 @@
     </footer>
 
     <script src="../site-chrome.js?v=1"></script>
-    <script src="script.js?v=2"></script>
+    <script src="script.js?v=4"></script>
 </body>
 </html>
