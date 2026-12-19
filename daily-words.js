@@ -1,123 +1,6 @@
 (function () {
   "use strict";
 
-  // Datamuse is the live source. This hand-picked set is only the offline
-  // fallback, so the feature never turns into a blank space on a bad connection.
-  const WORDS_BY_DAY = {
-    0: [
-      ["serene", "calm, peaceful, and untroubled"],
-      ["sunlit", "filled or illuminated by sunlight"],
-      ["soulful", "full of deep feeling and warmth"],
-      ["soothing", "gently calming or comforting"],
-      ["sublime", "so beautiful it inspires wonder"],
-      ["softhearted", "kind, tender, and sympathetic"],
-      ["still", "quiet, calm, and free from motion"],
-      ["slow-blooming", "unfolding beautifully in its own time"],
-      ["sun-dappled", "patterned with shifting spots of sunlight"],
-      ["sheltering", "offering comfort, safety, or protection"],
-      ["spacious", "open, roomy, and full of possibility"],
-      ["starry", "bright with stars or dreamy wonder"],
-      ["sweet-tempered", "naturally gentle and good-natured"],
-      ["savoring", "taking time to fully enjoy the moment"]
-    ],
-    1: [
-      ["magical", "delightfully extraordinary or enchanting"],
-      ["mindful", "gently attentive to the present moment"],
-      ["mellow", "pleasantly calm, warm, and easygoing"],
-      ["moonlit", "illuminated by the light of the moon"],
-      ["mirthful", "full of gladness, laughter, and cheer"],
-      ["marvelous", "causing wonder, delight, or admiration"],
-      ["meticulous", "showing thoughtful care for tiny details"],
-      ["melodic", "pleasantly musical and tuneful"],
-      ["mossy", "softly covered with green moss"],
-      ["motivated", "eager and ready to make something happen"],
-      ["mighty", "strong, capable, and impressive"],
-      ["mischievous", "playfully fond of harmless trouble"],
-      ["momentous", "important enough to shape what comes next"],
-      ["many-splendored", "filled with varied beauty and delight"]
-    ],
-    2: [
-      ["tranquil", "quiet, peaceful, and free from disturbance"],
-      ["tenacious", "determined to keep going"],
-      ["twinkling", "shining with quick, flickering light"],
-      ["tender", "gentle, caring, and kind"],
-      ["timeless", "beautiful or meaningful beyond any one era"],
-      ["tactful", "considerate and skillful with other people's feelings"],
-      ["tactile", "inviting or perceptible through touch"],
-      ["terrific", "wonderfully good or impressive"],
-      ["tousled", "charmingly rumpled or windswept"],
-      ["trusty", "dependable and worthy of confidence"],
-      ["tuneful", "full of pleasing melody"],
-      ["tropical", "lush, warm, and vividly colorful"],
-      ["transformative", "able to create meaningful change"],
-      ["truehearted", "sincere, loyal, and genuine"]
-    ],
-    3: [
-      ["whimsical", "playfully imaginative and delightfully unexpected"],
-      ["warmhearted", "kind, affectionate, and generous"],
-      ["wondrous", "inspiring delight, awe, or amazement"],
-      ["wise", "showing sound judgment and deep understanding"],
-      ["welcoming", "friendly and inviting to others"],
-      ["wildflowered", "brightened by freely growing flowers"],
-      ["wistful", "gently thoughtful with a touch of longing"],
-      ["witty", "clever and playfully expressive"],
-      ["windswept", "shaped, tousled, or refreshed by the wind"],
-      ["wide-eyed", "full of wonder, curiosity, or surprise"],
-      ["well-loved", "cherished deeply and often"],
-      ["willing", "ready and happy to take part"],
-      ["woodland", "reminiscent of trees, moss, and forest paths"],
-      ["wonderstruck", "filled with sudden, delighted amazement"]
-    ],
-    4: [
-      ["thankful", "glad and appreciative for what is good"],
-      ["thoughtful", "showing care, attention, and consideration"],
-      ["thriving", "growing strongly and doing wonderfully well"],
-      ["thrilling", "causing a rush of excitement or delight"],
-      ["thorough", "careful, complete, and attentive to detail"],
-      ["theatrical", "dramatic, expressive, and made to be noticed"],
-      ["therapeutic", "restorative to the mind, body, or spirit"],
-      ["thistledown", "soft, light, and airy like drifting seeds"],
-      ["thought-provoking", "sparking curiosity and deeper reflection"],
-      ["thunderous", "powerful, booming, and impossible to ignore"],
-      ["thirsty", "eagerly wanting more of something nourishing"],
-      ["thorny", "beautifully difficult or full of complications"],
-      ["thrill-seeking", "drawn to adventure and lively excitement"],
-      ["three-dimensional", "rich with depth, shape, and substance"]
-    ],
-    5: [
-      ["fabulous", "extraordinarily good, joyful, or stylish"],
-      ["fearless", "bold and ready to meet a challenge"],
-      ["flourishing", "growing beautifully and doing well"],
-      ["fanciful", "guided by playful imagination"],
-      ["festive", "full of celebration and cheerful energy"],
-      ["free-spirited", "independent, spontaneous, and openhearted"],
-      ["friendly", "warm, kind, and easy to be with"],
-      ["fresh", "new, bright, and full of energy"],
-      ["fiery", "glowing with passion, courage, or intensity"],
-      ["featherlight", "delicately and almost weightlessly light"],
-      ["fond", "filled with affection or warm regard"],
-      ["frolicsome", "merry, playful, and full of fun"],
-      ["far-reaching", "extending widely in influence or imagination"],
-      ["full-hearted", "bringing complete enthusiasm and sincerity"]
-    ],
-    6: [
-      ["sparkling", "shining brightly with tiny flashes of light"],
-      ["spontaneous", "arising naturally in the happy moment"],
-      ["sprightly", "lively, cheerful, and full of energy"],
-      ["stellar", "exceptionally wonderful or star-like"],
-      ["sensational", "remarkably exciting or impressive"],
-      ["sassy", "bold, lively, and playfully confident"],
-      ["sunny", "bright, cheerful, and optimistic"],
-      ["snazzy", "stylish, lively, and eye-catching"],
-      ["spirited", "full of courage, energy, and enthusiasm"],
-      ["serendipitous", "happily discovered by delightful chance"],
-      ["showstopping", "so impressive it captures every eye"],
-      ["starlit", "softly illuminated by stars"],
-      ["storyworthy", "memorable enough to be told again"],
-      ["supercharged", "buzzing with extra energy and excitement"]
-    ]
-  };
-
   const DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
   const DAY_PREFIXES = ["s", "m", "t", "w", "th", "f", "s"];
   const MOOD_OPTIONS = [
@@ -160,7 +43,7 @@
       bright: ["thriving", "growing strongly and doing wonderfully well"],
       blue: ["thorny", "beautifully difficult and allowed to feel complicated"],
       bold: ["thunderous", "powerful, booming, and impossible to ignore"],
-      gentle: ["tender", "soft, caring, and deserving of gentle handling"],
+      gentle: ["therapeutic", "restorative, gentle, and good for the spirit"],
       weird: ["theatrical", "dramatic, expressive, and made to be noticed"]
     },
     5: {
@@ -178,60 +61,88 @@
       weird: ["surreal", "dreamlike, unexpected, and delightfully strange"]
     }
   };
+  const MOOD_DEFINITIONS = {
+    bright: "glowing with light, hope, delight, or lively energy",
+    blue: "quietly reflective, tender, or touched by raincloud feelings",
+    bold: "brave, powerful, and ready to take up a little space",
+    gentle: "soft, calm, caring, and easy to hold",
+    weird: "delightfully unexpected, offbeat, and a little magical"
+  };
   const MOOD_POOL_WORDS = {
     0: {
-      bright: ["sunlit", "sublime", "starry"],
-      blue: ["still", "slow-blooming", "soulful"],
-      bold: ["spacious", "savoring", "sublime"],
-      gentle: ["soothing", "softhearted", "sheltering"],
-      weird: ["sun-dappled", "starry", "slow-blooming"]
+      bright: ["sunlit", "sublime", "starry", "shining", "scintillating", "sun-dappled", "sparkling", "sun-kissed"],
+      blue: ["still", "soulful", "shadowed", "solitary", "sensitive", "somber", "storm-washed", "soft-spoken"],
+      bold: ["spacious", "savoring", "steadfast", "stalwart", "self-assured", "soaring", "spunky", "striking"],
+      gentle: ["soothing", "softhearted", "sheltering", "sweet-tempered", "slow-blooming", "silken", "sympathetic", "safe-harboring"],
+      weird: ["strange", "squiggly", "spiraled", "shape-shifting", "sideways", "synesthetic", "star-crossed"]
     },
     1: {
-      bright: ["magical", "mirthful", "moonlit"],
-      blue: ["misty", "mellow", "mossy"],
-      bold: ["motivated", "momentous", "meticulous"],
-      gentle: ["mindful", "melodic", "mellow"],
-      weird: ["many-splendored", "moonlit", "mossy"]
+      bright: ["magical", "mirthful", "moonlit", "magnificent", "merry", "meteoric", "motivating", "mood-lifting"],
+      blue: ["misty", "muted", "moonless", "meditative", "midnight-hued", "memory-soaked", "muffled", "monochrome"],
+      bold: ["motivated", "momentous", "masterful", "magnetic", "mettlesome", "monumental", "maverick", "muscle-strong"],
+      gentle: ["mindful", "mild", "merciful", "modest", "mellifluous", "measured", "maternal", "melting"],
+      weird: ["madcap", "mercurial", "motley", "maze-like", "many-splendored", "moon-struck", "metamorphic"]
     },
     2: {
-      bright: ["terrific", "tuneful", "tropical"],
-      blue: ["tender", "tousled", "timeless"],
-      bold: ["transformative", "truehearted", "tactile"],
-      gentle: ["tactful", "tactile", "trusty"],
-      weird: ["tousled", "tropical", "twinkling"]
+      bright: ["terrific", "tuneful", "tropical", "tingly", "tantalizing", "top-notch", "treasured", "tasteful"],
+      blue: ["tender", "tousled", "timeless", "taciturn", "tentative", "tonal", "translucent", "twilight-soft"],
+      bold: ["towering", "tough", "titanlike", "transformative", "trailblazing", "truehearted", "turbocharged", "tireless"],
+      gentle: ["tactful", "tactile", "trusty", "temperate", "tenderhearted", "tolerant", "touch-soft", "tea-warm"],
+      weird: ["twisty", "tilted", "tessellated", "tentacled", "time-bending", "trippy", "two-toned"]
     },
     3: {
-      bright: ["wondrous", "wonderstruck", "wide-eyed"],
-      blue: ["windswept", "well-loved", "woodland"],
-      bold: ["willing", "wise", "witty"],
-      gentle: ["welcoming", "well-loved", "wildflowered"],
-      weird: ["woodland", "windswept", "witty"]
+      bright: ["wondrous", "wonderstruck", "wide-eyed", "winning", "well-lit", "wishful", "wow-worthy", "world-bright"],
+      blue: ["windswept", "wan", "withdrawn", "wintry", "watery", "wandering", "weighty", "weathered"],
+      bold: ["willing", "wise", "warriorlike", "willful", "world-shaping", "whole-souled", "well-armed", "wily"],
+      gentle: ["welcoming", "well-loved", "whisper-soft", "woolly", "watchful", "winsome", "wholesome", "willow-soft"],
+      weird: ["woodland", "wobbly", "wonky", "wormhole-like", "weather-witchy", "wildly-patterned", "widdershins"]
     },
     4: {
-      bright: ["thankful", "thrilling", "thoughtful"],
-      blue: ["thought-provoking", "thistledown", "thirsty"],
-      bold: ["thrilling", "three-dimensional", "thorough"],
-      gentle: ["thoughtful", "therapeutic", "thankful"],
-      weird: ["thistledown", "three-dimensional", "thrill-seeking"]
+      bright: ["thrilling", "thankful", "thrill-filled", "thousand-watt", "thoughtfully-radiant", "theme-song-worthy", "thoroughly-delighted", "thunderlit"],
+      blue: ["thought-heavy", "thirsty", "thundery", "threadbare", "thin-skinned", "thunderclouded", "throat-tight", "thaw-seeking"],
+      bold: ["thorough", "three-dimensional", "thick-skinned", "throne-ready", "threshold-crossing", "theory-defying", "thunder-steady", "thunder-hearted"],
+      gentle: ["thoughtful", "thistledown-soft", "thread-soft", "thoroughhearted", "thistle-gentle", "thrum-quiet", "thunder-hushed", "threshold-tender"],
+      weird: ["thrice-twisted", "thumbelina-sized", "thought-provoking", "thrill-seeking", "thistle-tufted", "thunderstruck", "theory-bending"]
     },
     5: {
-      bright: ["fabulous", "fresh", "festive"],
-      blue: ["fond", "featherlight", "far-reaching"],
-      bold: ["fiery", "full-hearted", "flourishing"],
-      gentle: ["friendly", "fond", "full-hearted"],
-      weird: ["fanciful", "frolicsome", "free-spirited"]
+      bright: ["fabulous", "fresh", "festive", "fizzy", "firelit", "flower-bright", "fortunate", "fun-filled"],
+      blue: ["foggy", "faded", "faraway", "fragile", "flustered", "frost-covered", "fallow", "fainthearted"],
+      bold: ["fiery", "full-hearted", "formidable", "forthright", "fierce", "forward", "forceful", "frontier-minded"],
+      gentle: ["friendly", "fond", "forgiving", "fleecy", "fluid", "flower-soft", "fireside-warm", "feathery"],
+      weird: ["fanciful", "frolicsome", "free-spirited", "fractal", "funhouse-like", "flipped", "fever-dreamy"]
     },
     6: {
-      bright: ["stellar", "sunny", "sensational"],
-      blue: ["storyworthy", "starlit", "serendipitous"],
-      bold: ["spirited", "supercharged", "showstopping"],
-      gentle: ["serendipitous", "starlit", "sprightly"],
-      weird: ["sassy", "snazzy", "spontaneous"]
+      bright: ["stellar", "sunny", "sensational", "sunlit", "starry", "showstopping", "starlit", "supercharged"],
+      blue: ["subdued", "soulful", "still", "shadowed", "solitary", "silver-gray", "slow-raining", "soft-sad"],
+      bold: ["spirited", "sassy", "steadfast", "stalwart", "steel-nerved", "self-assured", "soaring", "spunky"],
+      gentle: ["serendipitous", "satin-soft", "softhearted", "sheltering", "sweet-tempered", "silken", "sympathetic", "sleep-soft"],
+      weird: ["snazzy", "spontaneous", "squiggly", "shape-shifting", "sideways", "synesthetic", "star-crossed"]
     }
   };
+
+  // Each weekday has 44 distinct words: 9 for the first four moods and 8 for
+  // the final mood. Keeping one shared curated set makes the daily pick and
+  // every feeling picker agree, even when the live word service is unavailable.
+  const WORDS_BY_DAY = {};
+  Object.keys(MOOD_WORDS).forEach(function (dayIndex) {
+    const seen = new Set();
+    WORDS_BY_DAY[dayIndex] = [];
+    MOOD_OPTIONS.forEach(function (option) {
+      const choices = [MOOD_WORDS[dayIndex][option.id]].concat(
+        MOOD_POOL_WORDS[dayIndex][option.id].map(function (word) {
+          return [word, MOOD_DEFINITIONS[option.id]];
+        })
+      );
+      choices.forEach(function (choice) {
+        if (seen.has(choice[0])) return;
+        seen.add(choice[0]);
+        WORDS_BY_DAY[dayIndex].push(choice);
+      });
+    });
+  });
   const DATAMUSE_URL = "https://api.datamuse.com/words";
-  const HISTORY_KEY = "krystal-daily-word-rotation-v2";
-  const MOOD_HISTORY_KEY = "kk-alliteration-current-words-v1";
+  const HISTORY_KEY = "krystal-daily-word-rotation-v3";
+  const MOOD_HISTORY_KEY = "kk-alliteration-current-words-v2";
   const BLOCKED_WORDS = new Set([
     "false", "fatal", "feared", "feeble", "filthy", "flaky", "flimsy", "foolish", "frantic", "frightening", "frigid",
     "meaningless", "mediocre", "mindless", "miserable", "moody", "morbid", "mournful", "muddy", "mushy",
@@ -402,7 +313,7 @@
         return entries;
       })
       .then(function (entries) {
-        const choices = entries
+        const liveChoices = entries
           .filter(function (entry) {
             return entry &&
               typeof entry.word === "string" &&
@@ -417,10 +328,16 @@
               adjectiveDefinition(entry).length <= 180;
           })
           .filter(function (entry) { return !BLOCKED_WORDS.has(entry.word); })
-          .slice(0, 36)
+          .slice(0, 44)
           .map(function (entry) {
             return [entry.word, adjectiveDefinition(entry)];
           });
+
+        const liveWords = new Set(liveChoices.map(function (choice) { return choice[0]; }));
+        const curatedFill = WORDS_BY_DAY[dayIndex].filter(function (choice) {
+          return !liveWords.has(choice[0]);
+        });
+        const choices = liveChoices.concat(curatedFill).slice(0, 44);
 
         if (choices.length === 0) throw new Error("No defined adjectives returned");
         const selected = chooseFromRotation(choices, dayIndex);
